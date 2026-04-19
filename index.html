@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RoyaltyBank</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>RoyaltyBank</h1>
+      <p>Royalties • Bank • Expenses • Locations</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="royalties">Royalties</button>
+      <button class="tab-btn" data-tab="bank">Bank</button>
+      <button class="tab-btn" data-tab="expenses">Expenses</button>
+      <button class="tab-btn" data-tab="locations">Locations</button>
+    </nav>
+
+    <main class="tab-container">
+      <!-- ROYALTIES TAB -->
+      <section id="royalties" class="tab active">
+        <h2>Royalties Calculator</h2>
+
+        <div class="card">
+          <h3>Streams per Platform</h3>
+          <div class="grid-2">
+            <label>Spotify
+              <input type="number" id="r_sp" value="0" />
+            </label>
+            <label>Apple Music
+              <input type="number" id="r_am" value="0" />
+            </label>
+            <label>YouTube
+              <input type="number" id="r_yt" value="0" />
+            </label>
+            <label>YouTube Music
+              <input type="number" id="r_ytm" value="0" />
+            </label>
+            <label>Pandora
+              <input type="number" id="r_pd" value="0" />
+            </label>
+            <label>Audiomack
+              <input type="number" id="r_amk" value="0" />
+            </label>
+            <label>Amazon Music
+              <input type="number" id="r_az" value="0" />
+            </label>
+            <label>SoundCloud
+              <input type="number" id="r_sc" value="0" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Rates & Splits</h3>
+          <div class="grid-2">
+            <label>Per‑stream rate (USD)
+              <input type="number" id="r_rate" value="0.003" step="0.0001" />
+            </label>
+            <label>Personal %
+              <input type="number" id="r_personal" value="50" />
+            </label>
+            <label>Label %
+              <input type="number" id="r_label" value="40" />
+            </label>
+            <label>Tax %
+              <input type="number" id="r_tax" value="5" />
+            </label>
+            <label>Feature %
+              <input type="number" id="r_feature" value="5" />
+            </label>
+          </div>
+
+          <button id="calcRoyalties" class="primary-btn">Calculate Royalties</button>
+        </div>
+
+        <div class="card">
+          <h3>Results</h3>
+          <div id="royaltiesResult" class="results"></div>
+          <button id="depositPersonalToBank" class="secondary-btn">
+            Deposit Personal Royalties to Bank
+          </button>
+        </div>
+      </section>
+
+      <!-- BANK TAB -->
+      <section id="bank" class="tab">
+        <h2>Bank</h2>
+
+        <div class="card balances">
+          <div>
+            <h3>USD Balance</h3>
+            <div id="usdBalance" class="balance">$0</div>
+          </div>
+          <div>
+            <h3>NGN Balance</h3>
+            <div id="ngnBalance" class="balance">₦0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bank Actions</h3>
+          <div class="grid-3">
+            <label>Amount
+              <input type="number" id="bankAmount" value="0" />
+            </label>
+            <label>FX (₦ per $1)
+              <input type="number" id="bankFX" value="1500" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button id="addUSD" class="primary-btn">Add USD</button>
+            <button id="addNGN" class="primary-btn">Add NGN</button>
+            <button id="withdrawUSD" class="danger-btn">Withdraw USD</button>
+            <button id="withdrawNGN" class="danger-btn">Withdraw NGN</button>
+            <button id="transferToNGN" class="secondary-btn">USD → NGN</button>
+            <button id="transferToUSD" class="secondary-btn">NGN → USD</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Transactions</h3>
+          <div id="transactionsList" class="transactions"></div>
+        </div>
+      </section>
+
+      <!-- EXPENSES TAB -->
+      <section id="expenses" class="tab">
+        <h2>Expenses</h2>
+
+        <div class="card">
+          <h3>Add Expense</h3>
+          <div class="grid-2">
+            <label>Location
+              <select id="expenseLocation"></select>
+            </label>
+            <label>Item
+              <input type="text" id="expenseItem" />
+            </label>
+            <label>Amount
+              <input type="number" id="expenseAmount" />
+            </label>
+            <label>Account
+              <select id="expenseAccount">
+                <option value="usd">USD</option>
+                <option value="ngn">NGN</option>
+              </select>
+            </label>
+          </div>
+          <button id="addExpense" class="primary-btn">Add Expense</button>
+        </div>
+
+        <div class="card">
+          <h3>Expenses by Location</h3>
+          <label>Filter by Location
+            <select id="filterLocation"></select>
+          </label>
+          <div id="expensesList" class="transactions"></div>
+        </div>
+      </section>
+
+      <!-- LOCATIONS TAB -->
+      <section id="locations" class="tab">
+        <h2>Locations</h2>
+
+        <div class="card">
+          <h3>Add Location</h3>
+          <div class="grid-2">
+            <label>Location Name
+              <input type="text" id="locationName" />
+            </label>
+          </div>
+          <button id="addLocation" class="primary-btn">Add Location</button>
+        </div>
+
+        <div class="card">
+          <h3>All Locations</h3>
+          <div id="locationsList" class="transactions"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
